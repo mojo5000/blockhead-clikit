@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- Widened the dependency floors that Dependabot had raised to the latest
+  releases: `rich>=13.9,<16` (was `>=15.0.0`) and the `django` extra
+  `django>=5.2,<7` (was `>=6.0.7`). The narrow floors made 0.1.3
+  uninstallable next to consumers pinning `rich<14`. They also dropped Django
+  5.2 for no reason. The suite and mypy pass on rich 13.9 and 15 and on
+  Django 5.2 and 6.1. rich 13.9 is the real floor: `Spinner.name` first
+  appears there.
+
 ## [0.1.3] - 2026-07-28
 
 ### Added
