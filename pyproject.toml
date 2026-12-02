@@ -24,7 +24,7 @@ classifiers = [
 ]
 dependencies = [
     "click>=8.1,<9",
-    "rich>=15.0.0,<16",
+    "rich>=13.9,<16",
     "questionary>=2.0,<3",
 ]
 
@@ -37,8 +37,10 @@ Changelog = "https://github.com/mojo5000/blockhead-clikit/blob/main/CHANGELOG.md
 [project.optional-dependencies]
 # Django management-command bridge (cli_kit.django_cmd). Django is imported
 # lazily, so it is only needed by consumers that use ActionCommand.
+# Floors are what the library needs, not the latest release: a library floor
+# above a consumer's own pin makes the two uninstallable together.
 django = [
-    "django>=6.0.7,<7",
+    "django>=5.2,<7",
 ]
 
 [build-system]
