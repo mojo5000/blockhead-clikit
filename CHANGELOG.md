@@ -6,6 +6,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- `prompts.browse`: pick a file or folder by arrowing through the filesystem, one
+  themed `select` per folder, with `..` or the Left arrow to go up and a
+  "Type a path…" fallback that also takes paths pasted or dragged in from a file
+  manager. Keyword options set what can be picked (`kind`), which
+  files show (`extensions`, `include`, `show_hidden`), where it opens (`start`), a
+  floor it can't leave (`root`), and type-to-filter (`search`).
+
+### Changed
+- `prompts.select`'s `default` accepts any choice value, not only a string, to
+  match `Choice` values of any type.
+
 ### Fixed
 - Widened the dependency floors that Dependabot had raised to the latest
   releases: `rich>=13.9,<16` (was `>=15.0.0`) and the `django` extra

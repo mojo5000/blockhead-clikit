@@ -99,13 +99,15 @@ from cli_kit import Menu, ui, use_theme
 
 use_theme("clay")  # or "blockhead", "zigablocks", "mono"
 
+
 def configure():
-    with ui.status("Configuring…"):   # themed spinner
+    with ui.status("Configuring…"):  # themed spinner
         time.sleep(2)
     ui.success("Configuration complete.")
 
+
 menu = Menu("My App")
-menu.add("Configure", configure, shortcut="c")   # renders as "(C)onfigure"; press c to run it
+menu.add("Configure", configure, shortcut="c")  # renders as "(C)onfigure"; press c to run it
 menu.run()
 ```
 
@@ -171,7 +173,7 @@ Omit a flag and the interactive prompt fills it in — e.g. `greet` with no
 - **`ui`** — `banner`, `success`/`error`/`warn`/`info`, `kv`, `panel`, `table`,
   `badge`, `status` (spinner), and step reports.
 - **`prompts`** — themed `text`/`confirm`/`select`/`multiselect`/`number`/`path`
-  + `validators`, plus a tty-aware `resolve` contract (value-supplied →
+  + `validators`, a `browse` file/folder picker you arrow through, plus a tty-aware `resolve` contract (value-supplied →
   short-circuit; missing + no tty + required → error naming the flag).
 - **`sh.run(...)`** — subprocess with echo, spinner, `dry_run`, typed `CommandFailed`.
 - **`Menu`** — persistent nav loop: back-nav, breadcrumb, remember-last,

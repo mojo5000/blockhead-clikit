@@ -31,6 +31,8 @@ uv add "blockhead-clikit[django]"  # only if you use the ActionCommand bridge
    same function works as a click option *and* a menu prompt.
 3. **Collect input** with `prompts.text` / `prompts.select` / `prompts.number` /
    `prompts.confirm` — fall back to a prompt only when a value wasn't supplied.
+   For a file or folder, `prompts.browse` (pick by arrowing through folders;
+   `kind=`, `extensions=`, `root=` and friends configure it) beats `prompts.path`.
 4. **Build a `Menu`**, `menu.add(label, action, shortcut="x")`. Use
    `menu.group("Name")` for submenus; **Back** is automatic.
 5. **Expose to the CLI** with `expose(action, cli=group)` so `--help` and
@@ -53,6 +55,7 @@ uv add "blockhead-clikit[django]"  # only if you use the ActionCommand bridge
 
 ```python
 """A blockhead-clikit app: interactive menu + click CLI from one set of actions."""
+
 from __future__ import annotations
 
 import sys
@@ -99,10 +102,10 @@ def main() -> None:
     for action in (greet, deploy):
         expose(action, cli=cli)  # same actions, both surfaces
     if len(sys.argv) > 1:
-        cli()                    # `app deploy --replicas 2`
+        cli()  # `app deploy --replicas 2`
         return
     ui.banner("My App")
-    build_menu().run()           # interactive menu
+    build_menu().run()  # interactive menu
 
 
 if __name__ == "__main__":

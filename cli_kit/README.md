@@ -22,7 +22,8 @@ For divergent cases, wire surfaces explicitly:
 
 - `theme` — swappable presets (`zigablocks`, `blockhead`, `clay`, `mono`). `use_theme("clay")`.
 - `ui` — `banner`, `success`/`error`/`warn`/`info`, `kv`, `panel`, `table`, `badge`.
-- `prompts` — themed `text`/`confirm`/`select`/`multiselect`/`number`/`path` + `validators`.
+- `prompts` — themed `text`/`confirm`/`select`/`multiselect`/`number`/`path` + `validators`,
+  and `browse`, a file/folder picker you arrow through (see below).
   Cancelling raises `Aborted` (the menu treats it as "go back").
 - `sh.run(...)` — subprocess with echo, spinner, `dry_run`, and typed `CommandFailed`.
 - `Menu` — persistent nav loop guaranteeing: back nav, error failsafe (an action error
@@ -62,6 +63,32 @@ For divergent cases, wire surfaces explicitly:
   vice versa), and menus longer than the terminal scroll — both are questionary's
   native behavior, not something `cli_kit` reimplements. There's no separate paging
   knob; `search=True` is the intended "find it fast" answer for long menus.
+
+## Browsing for a file or folder
+
+`prompts.path` takes a typed path (Tab completes it). `prompts.browse` lets the user walk
+the filesystem instead, one `select` per folder: folders first, then files, `..` (or the
+Left arrow) to go up, and a "Type a path…" row for when typing or pasting is quicker. It
+returns an absolute `Path`.
+
+    recording = prompts.browse("Recording", extensions={".wav", ".mp3", ".flac"})
+    out_dir = prompts.browse("Save to", kind="dir", start="~/Music")
+
+Everything is a keyword argument:
+
+| Argument | Default | What it does |
+|---|---|---|
+| `start` | `"."` | Folder to open. Given a file, opens its folder with that file selected. |
+| `kind` | `"file"` | `"file"`, `"dir"` (adds "Use this folder", hides files) or `"any"`. |
+| `extensions` | all | File suffixes to list; the dot is optional and case is ignored. |
+| `include` | all | `Callable[[Path], bool]` run on every folder and file; `False` hides it. |
+| `show_hidden` | `False` | List dotfiles and dot-folders. |
+| `root` | none | A floor the user can't browse or type above. |
+| `search` | `False` | Type-to-filter for long folders (the Left-arrow shortcut is off then). |
+| `allow_typing` | `True` | The "Type a path…" row: takes a path typed, pasted or dragged in (quoted or with escaped spaces), relative ones from the folder shown. A typed folder opens; a typed file answers. |
+
+Backspace / ESC / Ctrl-C raise `Aborted` like every other prompt. An unreadable folder
+warns and returns to the folder you came from.
 
 ## Adding a theme
 
