@@ -99,13 +99,15 @@ from cli_kit import Menu, ui, use_theme
 
 use_theme("clay")  # or "blockhead", "zigablocks", "mono"
 
+
 def configure():
-    with ui.status("Configuring…"):   # themed spinner
+    with ui.status("Configuring…"):  # themed spinner
         time.sleep(2)
     ui.success("Configuration complete.")
 
+
 menu = Menu("My App")
-menu.add("Configure", configure, shortcut="c")   # renders as "(C)onfigure"; press c to run it
+menu.add("Configure", configure, shortcut="c")  # renders as "(C)onfigure"; press c to run it
 menu.run()
 ```
 

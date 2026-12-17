@@ -53,6 +53,7 @@ uv add "blockhead-clikit[django]"  # only if you use the ActionCommand bridge
 
 ```python
 """A blockhead-clikit app: interactive menu + click CLI from one set of actions."""
+
 from __future__ import annotations
 
 import sys
@@ -99,10 +100,10 @@ def main() -> None:
     for action in (greet, deploy):
         expose(action, cli=cli)  # same actions, both surfaces
     if len(sys.argv) > 1:
-        cli()                    # `app deploy --replicas 2`
+        cli()  # `app deploy --replicas 2`
         return
     ui.banner("My App")
-    build_menu().run()           # interactive menu
+    build_menu().run()  # interactive menu
 
 
 if __name__ == "__main__":
