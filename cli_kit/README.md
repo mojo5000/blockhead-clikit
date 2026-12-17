@@ -85,7 +85,7 @@ Everything is a keyword argument:
 | `show_hidden` | `False` | List dotfiles and dot-folders. |
 | `root` | none | A floor the user can't browse or type above. |
 | `search` | `False` | Type-to-filter for long folders (the Left-arrow shortcut is off then). |
-| `allow_typing` | `True` | The "Type a path…" row. A typed folder opens; a typed file answers. |
+| `allow_typing` | `True` | The "Type a path…" row: takes a path typed, pasted or dragged in (quoted or with escaped spaces), relative ones from the folder shown. A typed folder opens; a typed file answers. |
 
 Backspace / ESC / Ctrl-C raise `Aborted` like every other prompt. An unreadable folder
 warns and returns to the folder you came from.

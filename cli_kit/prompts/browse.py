@@ -10,7 +10,9 @@ times typing or pasting is quicker. Built only on this package's own ``select``
 
 from __future__ import annotations
 
+import contextlib
 import os
+import shlex
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from enum import Enum
@@ -215,19 +217,19 @@ def _ask_typed(
 
     Cancelling the typed prompt returns to the folder list rather than leaving
     the browser: here it means "never mind typing", not "never mind picking".
+    The prompt starts empty, not prefilled with ``cwd``, so a path dragged in
+    from a file manager isn't appended to one; a relative path is taken from
+    ``cwd`` instead.
     """
     try:
-        answer = path_prompt(message, default=str(cwd) + os.sep)
+        answer = path_prompt(message).strip()
     except Aborted:
         return None
-    cleaned = answer.strip()
-    if len(cleaned) >= 2 and cleaned[0] == cleaned[-1] and cleaned[0] in "'\"":
-        cleaned = cleaned[1:-1]
-    if not cleaned:
+    if not answer:
         return None
-    typed = _resolve(cleaned)
-    if not typed.exists():
-        ui.warn(f"No such file or folder: {cleaned}")
+    typed = _typed_path(answer, cwd)
+    if typed is None:
+        ui.warn(f"No such file or folder: {answer}")
         return None
     if floor is not None and not typed.is_relative_to(floor):
         ui.warn(f"{_display(typed)} is outside {_display(floor)}.")
@@ -241,6 +243,19 @@ def _ask_typed(
         ui.warn(f"{_display(typed)} isn't a file this prompt accepts.")
         return None
     return typed
+
+
+def _typed_path(answer: str, cwd: Path) -> Path | None:
+    """The existing path ``answer`` names: as typed, or as a file manager pastes or
+    drags it in (quoted, or with spaces escaped). Relative paths are from ``cwd``."""
+    candidates = [answer]
+    with contextlib.suppress(ValueError):
+        candidates += shlex.split(answer)[:1]
+    for candidate in candidates:
+        typed = (cwd / Path(candidate).expanduser()).resolve()
+        if typed.exists():
+            return typed
+    return None
 
 
 def _offered(

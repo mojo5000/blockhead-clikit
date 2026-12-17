@@ -9,7 +9,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 - `prompts.browse`: pick a file or folder by arrowing through the filesystem, one
   themed `select` per folder, with `..` or the Left arrow to go up and a
-  "Type a path…" fallback. Keyword options set what can be picked (`kind`), which
+  "Type a path…" fallback that also takes paths pasted or dragged in from a file
+  manager. Keyword options set what can be picked (`kind`), which
   files show (`extensions`, `include`, `show_hidden`), where it opens (`start`), a
   floor it can't leave (`root`), and type-to-filter (`search`).
 

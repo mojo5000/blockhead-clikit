@@ -224,10 +224,34 @@ def typed(monkeypatch):
     return state
 
 
-def test_typed_file_answers(tree, monkeypatch, typed):
-    typed["answers"] = [f"  '{tree / 'b.wav'}'  "]
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "{tree}/My Take.wav",  # as typed
+        "  '{tree}/My Take.wav'  ",  # quoted, as some terminals paste
+        "{escaped}/My\\ Take.wav ",  # spaces escaped, as macOS Terminal drags it in
+        "My Take.wav",  # relative to the folder being browsed
+    ],
+)
+def test_typed_file_answers(tree, monkeypatch, typed, answer):
+    (tree / "My Take.wav").write_text("")
+    typed["answers"] = [answer.format(tree=tree, escaped=str(tree).replace(" ", "\\ "))]
     monkeypatch.setattr(browse_mod, "select", _Script(_Nav.TYPE))
-    assert prompts.browse("Recording", start=tree) == tree / "b.wav"
+    assert prompts.browse("Recording", start=tree) == tree / "My Take.wav"
+
+
+def test_typed_prompt_starts_empty(tree, monkeypatch, typed):
+    # Prefilling the folder would leave a dragged-in path appended to it.
+    seen = {}
+
+    def fake_path(message, *, default=""):
+        seen["default"] = default
+        return str(tree / "b.wav")
+
+    monkeypatch.setattr(browse_mod, "path_prompt", fake_path)
+    monkeypatch.setattr(browse_mod, "select", _Script(_Nav.TYPE))
+    prompts.browse("Recording", start=tree)
+    assert seen["default"] == ""
 
 
 def test_typed_folder_opens_in_the_browser(tree, monkeypatch, typed):
