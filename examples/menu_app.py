@@ -15,7 +15,8 @@ One file, two ways to drive the same actions:
 
 The actions are plain functions wired into *both* surfaces with
 `cli_kit.expose`, so the CLI and the menu never drift apart. Questionary
-prompts (`prompts.text` / `prompts.number` / `prompts.confirm`) collect input
+prompts (`prompts.text` / `prompts.number` / `prompts.confirm`, and
+`prompts.browse` to pick a file) collect input
 interactively; the same values can be passed as flags on the command line.
 
 Everything here depends only on `cli_kit` and the standard library, so you can
@@ -28,6 +29,7 @@ at the top. Ctrl-C during an action returns you to the menu.
 from __future__ import annotations
 
 import time
+from pathlib import Path
 
 import click
 
@@ -77,6 +79,12 @@ def deploy(replicas: int = 0) -> None:
     ui.success(f"Deployed {replicas} replica(s).")
 
 
+def inspect(file: str = "") -> None:
+    """Show a file's size (browse for it when not given)."""
+    picked = Path(file) if file else prompts.browse("Which file?", extensions={".py", ".md"})
+    ui.kv({"File": str(picked), "Size": f"{picked.stat().st_size:,} bytes"})
+
+
 def reset() -> None:
     """Reset all local state (destructive)."""
     with ui.status("Resetting…"):
@@ -104,6 +112,7 @@ def build_menu() -> Menu:
     menu.add("Configure", configure, shortcut="c")
     menu.add("Run", run, shortcut="r")
     menu.add("Deploy", deploy, shortcut="d")
+    menu.add("Inspect a file", inspect, shortcut="i")
 
     # A submenu. Selecting "▸ Settings" descends into it; Backspace (or the
     # "← Back" item) returns to the top level.
@@ -119,6 +128,7 @@ def main() -> None:
     expose(configure, cli=cli)
     expose(run, cli=cli)
     expose(deploy, cli=cli)
+    expose(inspect, cli=cli)
     expose(reset, cli=cli)
 
     import sys

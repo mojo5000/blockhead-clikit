@@ -162,7 +162,7 @@ def select(
     message: str,
     *,
     choices: list[str] | list[Choice] | list[str | Choice | Separator],
-    default: str | None = None,
+    default: Any = None,
     search: bool = False,
     qmark: str | None = None,
     quit_key: bool = False,

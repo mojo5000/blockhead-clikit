@@ -173,7 +173,7 @@ Omit a flag and the interactive prompt fills it in — e.g. `greet` with no
 - **`ui`** — `banner`, `success`/`error`/`warn`/`info`, `kv`, `panel`, `table`,
   `badge`, `status` (spinner), and step reports.
 - **`prompts`** — themed `text`/`confirm`/`select`/`multiselect`/`number`/`path`
-  + `validators`, plus a tty-aware `resolve` contract (value-supplied →
+  + `validators`, a `browse` file/folder picker you arrow through, plus a tty-aware `resolve` contract (value-supplied →
   short-circuit; missing + no tty + required → error naming the flag).
 - **`sh.run(...)`** — subprocess with echo, spinner, `dry_run`, typed `CommandFailed`.
 - **`Menu`** — persistent nav loop: back-nav, breadcrumb, remember-last,

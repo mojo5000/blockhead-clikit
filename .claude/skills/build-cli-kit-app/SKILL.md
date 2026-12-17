@@ -31,6 +31,8 @@ uv add "blockhead-clikit[django]"  # only if you use the ActionCommand bridge
    same function works as a click option *and* a menu prompt.
 3. **Collect input** with `prompts.text` / `prompts.select` / `prompts.number` /
    `prompts.confirm` — fall back to a prompt only when a value wasn't supplied.
+   For a file or folder, `prompts.browse` (pick by arrowing through folders;
+   `kind=`, `extensions=`, `root=` and friends configure it) beats `prompts.path`.
 4. **Build a `Menu`**, `menu.add(label, action, shortcut="x")`. Use
    `menu.group("Name")` for submenus; **Back** is automatic.
 5. **Expose to the CLI** with `expose(action, cli=group)` so `--help` and
